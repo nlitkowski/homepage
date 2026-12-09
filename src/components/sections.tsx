@@ -462,7 +462,8 @@ export function Contact() {
           <ul className="mono">
             <li>
               <a className="underline-link" href={`mailto:${profile.email}`}>
-                {profile.email}
+                {profile.email.split('@')[0]}
+                <wbr />@{profile.email.split('@')[1]}
               </a>
             </li>
           </ul>
