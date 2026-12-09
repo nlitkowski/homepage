@@ -47,14 +47,15 @@
     "viewExperience": "Zobacz doświadczenie",
     "caseStudy": "Szczegóły",
     "client": "Klient",
-    "year": "Rok"
+    "year": "Rok",
+    "live": "Na żywo"
   },
   "projects": {
     "icpen": {
       "title": "ICPen Identity",
       "tagline": "Logowanie przez Windows SSO i LDAP dla platformy do podpisywania dokumentów.",
       "points": [
-        "Single sign-on Kerberos przez nginx SPNEGO i własny grant validator w IdentityServer4, dzięki czemu pracownicy logują się istniejącymi kontami domeny Windows.",
+        "Integracja single sign-on Kerberos: połączenie modułu nginx SPNEGO z aplikacją, pobieranie ról, uprawnień i atrybutów użytkowników oraz integracja z Open.IdentityServer (utrzymywanym następcą IdentityServer4) przez własny grant validator, dzięki czemu pracownicy logują się istniejącymi kontami domeny Windows.",
         "Integracja wielodomenowego LDAP i Active Directory z architekturą pluginów: dynamiczny panel administracyjny złożony z remote'ów Module Federation 2.0, sterowany przez usługę konfiguracji gRPC.",
         "Zastąpienie renderowanych po stronie serwera stron logowania Razor interfejsem w React/TypeScript.",
         "Zdiagnozowanie i naprawa błędów cache'owania w nginx, które wpływały na wdrożenia w sieciach klientów."
@@ -62,12 +63,22 @@
     },
     "kiribati": {
       "title": "Kiribati AI",
-      "tagline": "Wewnętrzna platforma asystentów AI, używana na co dzień.",
+      "tagline": "Produkt z asystentami AI, od pierwszej wersji do codziennego użytku.",
       "points": [
-        "Zbudowałem i utrzymuję platformę asystentów AI dla polskiego biura podróży, rozwijając open-source'owy kod chatbot-ui. Codziennie korzysta z niej od 10 do 30 pracowników.",
+        "Zbudowałem produkt z asystentami AI dla polskiego biura podróży i doprowadziłem go od pierwszej wersji do codziennego użytku przez 10 do 30 pracowników, w oparciu o open-source'owy kod chatbot-ui.",
         "Modele OpenAI z wyborem modelu dla każdego użytkownika i projektu.",
         "Wspólne i prywatne przestrzenie robocze z własnymi asystentami, które pracownicy konfigurują i przypisują do danej przestrzeni.",
         "Model danych w PostgreSQL dla przestrzeni, projektów, członków, ustawień modeli i asystentów, a do tego i18n i własny design system zgodny z marką."
+      ]
+    },
+    "deja": {
+      "title": "Déjà",
+      "tagline": "Grywalizowana aplikacja do powtórek z francuskiego.",
+      "client": "Projekt własny",
+      "points": [
+        "Grywalizowana aplikacja do powtórek dla uczących się francuskiego, z autorskimi ćwiczeniami dopasowanymi do rozdziałów podręcznika.",
+        "Konta użytkowników i synchronizacja postępów między telefonem a komputerem na Cloudflare Workerze z bazą D1.",
+        "Ćwiczenia ze słuchu z cache'owanym audio, by zmieścić się w limitach API, oraz płatne funkcje API włączane dla wybranych użytkowników."
       ]
     },
     "transpiler": {
@@ -82,10 +93,10 @@
     },
     "thesis": {
       "title": "Attention",
-      "tagline": "Transformery w systemach rekomendacyjnych.",
+      "tagline": "Transformery w rekomendacji muzyki.",
       "client": "Praca magisterska, UAM",
       "points": [
-        "Praca magisterska ze sztucznej inteligencji: zastosowanie architektury Transformer w systemach rekomendacyjnych.",
+        "Praca magisterska ze sztucznej inteligencji: zastosowanie architektury Transformer w rekomendacji muzyki.",
         "Udział w US-Poland Science and Technology Symposium w Palo Alto, poświęconym zastosowaniom AI w realnych problemach.",
         "Współzałożyciel i gospodarz uczelnianej konferencji o AI z prelegentami ze Stanford i Berkeley."
       ]
@@ -100,16 +111,18 @@
         "points": [
           "Praca full-stack przy ICPen: mikroserwisy .NET na Kubernetesie oraz frontend głównej aplikacji i aplikacji administracyjnych w React/TypeScript (w architekturze mikrofrontendów), w zespole 5 programistów, 1 DevOpsa i 3 testerów.",
           "Funkcje w całej platformie: szablony dokumentów i załączników, zarządzanie pieczątkami, widoki dokumentów w aplikacji webowej oraz integracje z systemami szpitalnymi (HIS).",
-          "Logowanie: Kerberos SSO, wielodomenowe LDAP i Active Directory z architekturą pluginów na Module Federation oraz interfejs logowania w React.",
+          "Edytor szablonów dokumentów używany przez szpitale, duże spółki energetyczne i grupę bankową: szablony są wypełniane na tabletach i podpisywane podpisem biometrycznym, zastępując papierowy obieg dokumentów.",
+          "Logowanie na Open.IdentityServer: Kerberos SSO, wielodomenowe LDAP i Active Directory z architekturą pluginów na Module Federation oraz interfejs logowania w React.",
+          "Ustaliłem standardy frontendowe zespołu: konwencje dla hooków Reacta i korzystania z OIDC oraz współdzielone komponenty używane w aplikacji webowej w React i w aplikacji desktopowej w Electronie.",
           "Ustalanie architektury i szczegółów implementacji funkcji, które buduję, w tym kontraktów gRPC i API oraz schematów bazy danych.",
-          "Diagnozowanie problemów produkcyjnych we wdrożeniach u klientów, code review oraz testy jednostkowe i integracyjne."
+          "Diagnozowanie problemów produkcyjnych we wdrożeniach u klientów, code review, testy jednostkowe i integracyjne oraz mentoring młodszych programistów."
         ]
       },
       "kiribati": {
         "role": "Freelance Full-Stack Developer",
         "place": "Zdalnie",
         "points": [
-          "Wewnętrzna platforma asystentów AI dla biura podróży, pełny cykl od schematu bazy przez UI po wydanie.",
+          "Produkt z asystentami AI dla biura podróży, doprowadzony od pierwszej wersji do codziennego użytku, pełny cykl od schematu bazy przez UI po wydanie.",
           "Wymagania i zgłoszenia błędów prosto od klienta, zamieniane w priorytetyzowane poprawki i funkcje."
         ]
       },
@@ -164,7 +177,7 @@
         "degree": "Magister informatyki, sztuczna inteligencja",
         "school": "Uniwersytet im. Adama Mickiewicza w Poznaniu",
         "points": [
-          "Praca: zastosowanie architektury Transformer w systemach rekomendacyjnych.",
+          "Praca: zastosowanie architektury Transformer w rekomendacji muzyki.",
           "Stypendium rektora dla najlepszych studentów przez cały okres studiów.",
           "US-Poland Science and Technology Symposium, Palo Alto.",
           "Współzałożyciel uczelnianej konferencji o AI z prelegentami ze Stanford i Berkeley."

@@ -299,6 +299,14 @@ function ProjectSheet({ project, onClose }: { project: Project; onClose: () => v
               <Period start={project.start} end={project.end} />
             </div>
           </div>
+          {project.url && (
+            <div>
+              <div className="caps muted">{t('work.live')}</div>
+              <a className="caps underline-link" href={project.url} target="_blank" rel="noreferrer">
+                {project.url.replace(/^https?:\/\//, '')}
+              </a>
+            </div>
+          )}
         </div>
         <div className="tags mono">
           {project.stack.map(s => (

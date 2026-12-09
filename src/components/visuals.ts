@@ -109,6 +109,47 @@ const orbit: Draw = (ctx, w, h, t) => {
   ctx.fill()
 }
 
+// Spaced repetition: each row is a card, reviewed at doubling intervals as a playhead sweeps by.
+const intervals: Draw = (ctx, w, h, t) => {
+  const rows = 9
+  const top = h * 0.14
+  const gap = (h * 0.72) / (rows - 1)
+  const left = w * 0.08
+  const span = w * 0.84
+  const head = ((t * 0.08) % 1.15) - 0.05
+  ctx.lineWidth = 1
+  for (let r = 0; r < rows; r++) {
+    const y = top + r * gap
+    ctx.strokeStyle = ink(0.1)
+    ctx.beginPath()
+    ctx.moveTo(left, y)
+    ctx.lineTo(left + span, y)
+    ctx.stroke()
+    const start = ((r * 0.137) % 0.3)
+    let step = 0.035 + (r % 3) * 0.01
+    for (let u = start, k = 0; u < 1 && k < 8; u += step, step *= 2, k++) {
+      const x = left + u * span
+      const passed = u <= head
+      const near = Math.exp(-(((u - head) * 40) ** 2))
+      const s = 2 + k * 0.6 + near * 2.5
+      ctx.fillStyle = ink(passed ? 0.75 : 0.18 + near * 0.6)
+      ctx.beginPath()
+      ctx.arc(x, y, s, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+  const hx = left + Math.max(0, Math.min(1, head)) * span
+  const g = ctx.createLinearGradient(0, top - gap, 0, top + gap * rows)
+  g.addColorStop(0, ink(0))
+  g.addColorStop(0.5, ink(0.5))
+  g.addColorStop(1, ink(0))
+  ctx.strokeStyle = g
+  ctx.beginPath()
+  ctx.moveTo(hx, top - gap * 0.8)
+  ctx.lineTo(hx, top + gap * (rows - 0.2))
+  ctx.stroke()
+}
+
 // [C#, JavaScript] pairs in the spirit of the banking-form logic the transpiler handled.
 const SAMPLES: [string, string][] = [
   ['public static decimal Total(IEnumerable<Item> items) => items.Sum(i => i.Price);', 'export const total = (items) => items.reduce((s, i) => s + i.price, 0);'],
@@ -190,4 +231,4 @@ const attention: Draw = (ctx, w, h, t) => {
   ctx.strokeRect(ox - 0.5, oy - 0.5, s + 1, s + 1)
 }
 
-export const projectVisuals: Record<Project['visual'], Draw> = { rings, orbit, glyphs, attention }
+export const projectVisuals: Record<Project['visual'], Draw> = { rings, orbit, intervals, glyphs, attention }

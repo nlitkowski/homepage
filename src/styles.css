@@ -427,6 +427,13 @@ ul {
 .card:nth-child(odd) {
   border-right: 1px solid var(--line);
 }
+.card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+.card:last-child:nth-child(odd) .card__visual {
+  aspect-ratio: 32 / 10;
+}
 .card__visual {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -831,6 +838,9 @@ ul {
   }
   .card:nth-child(odd) {
     border-right: 0;
+  }
+  .card:last-child:nth-child(odd) .card__visual {
+    aspect-ratio: 16 / 10;
   }
   .row__head > :nth-child(3) {
     display: none;

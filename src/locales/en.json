@@ -43,14 +43,15 @@
     "viewExperience": "View experience",
     "caseStudy": "Case study",
     "client": "Client",
-    "year": "Year"
+    "year": "Year",
+    "live": "Live"
   },
   "projects": {
     "icpen": {
       "title": "ICPen Identity",
       "tagline": "Windows SSO and LDAP sign-in for a document signing platform.",
       "points": [
-        "Kerberos single sign-on through nginx SPNEGO and a custom IdentityServer4 grant validator, so staff sign in with their existing Windows domain accounts.",
+        "Integrated Kerberos single sign-on: connected the nginx SPNEGO module to the app, built the retrieval of users' roles, permissions and attributes, and integrated it with Open.IdentityServer (the maintained IdentityServer4 successor) through a custom grant validator, so staff sign in with their existing Windows domain accounts.",
         "Multi-domain LDAP and Active Directory integration with a plugin architecture: a dynamic admin panel built from Module Federation 2.0 remotes, driven by a gRPC configuration service.",
         "Replaced server-rendered Razor login pages with a React/TypeScript login UI.",
         "Diagnosed and fixed nginx caching bugs affecting deployments inside customer networks."
@@ -58,12 +59,22 @@
     },
     "kiribati": {
       "title": "Kiribati AI",
-      "tagline": "An internal AI assistant platform, used daily.",
+      "tagline": "An AI assistant product, from first version to daily use.",
       "points": [
-        "Built and maintain an AI assistant platform for a Polish travel company on top of the open-source chatbot-ui codebase, used daily by 10 to 30 staff.",
+        "Built a user-facing AI assistant product for a Polish travel company and took it from first version to daily use by 10 to 30 staff, based on the open-source chatbot-ui codebase.",
         "OpenAI models with model selection per user and per project.",
         "Shared and private workspaces with custom assistants that staff configure and scope to each workspace.",
         "PostgreSQL data model for workspaces, projects, members, per-user model settings and assistants, plus i18n and a custom design system matching the brand."
+      ]
+    },
+    "deja": {
+      "title": "Déjà",
+      "tagline": "A gamified review app for learning French.",
+      "client": "Personal project",
+      "points": [
+        "Built a gamified review app for French learners, with original exercises aligned to a textbook's units.",
+        "User accounts and progress sync between phone and desktop on a Cloudflare Worker with a D1 database.",
+        "Listening exercises with cached audio to stay within API limits, and paid-API features gated per user."
       ]
     },
     "transpiler": {
@@ -78,10 +89,10 @@
     },
     "thesis": {
       "title": "Attention",
-      "tagline": "Transformers applied to recommender systems.",
+      "tagline": "Transformers applied to music recommendation.",
       "client": "MSc thesis, AMU",
       "points": [
-        "MSc thesis in Artificial Intelligence: applying the Transformer architecture to recommender systems.",
+        "MSc thesis in Artificial Intelligence: applying the Transformer architecture to music recommendation.",
         "Selected for the US-Poland Science and Technology Symposium in Palo Alto, focused on applying AI to real-world problems.",
         "Co-founded and hosted a university AI conference with keynote speakers from Stanford and Berkeley."
       ]
@@ -96,16 +107,18 @@
         "points": [
           "Full-stack work on ICPen: .NET microservices on Kubernetes and the React/TypeScript frontend of the main application and admin apps (built as microfrontends), in a team of 5 developers, 1 DevOps engineer and 3 testers.",
           "Features across the platform: document and attachment templates, stamp management, the document views of the web client and integrations with hospital information systems.",
-          "Sign-in stack: Kerberos SSO, multi-domain LDAP and Active Directory with a Module Federation plugin architecture, and a React login UI.",
+          "Built the document template editor used by hospitals, major energy companies and a banking group: templates are filled in on tablets and signed with biometric signatures, replacing paper-based document exchange.",
+          "Sign-in stack on Open.IdentityServer: Kerberos SSO, multi-domain LDAP and Active Directory with a Module Federation plugin architecture, and a React login UI.",
+          "Set the team's frontend engineering standards: conventions for React hooks and OIDC usage, and shared components used by both the React web app and the Electron desktop app.",
           "Set the architecture and implementation details of the features I build, including gRPC and API contracts and database schemas.",
-          "Diagnose production issues on customer deployments, review code and write unit and integration tests."
+          "Diagnose production issues on customer deployments, review code, write unit and integration tests, and mentor newer developers."
         ]
       },
       "kiribati": {
         "role": "Freelance Full-Stack Developer",
         "place": "Remote",
         "points": [
-          "Internal AI assistant platform for a travel company, owning the full cycle from schema to UI to release.",
+          "User-facing AI assistant product for a travel company, taken from first version to daily use, owning the full cycle from schema to UI to release.",
           "Requirements and bug reports straight from the client, turned into prioritised fixes and features."
         ]
       },
@@ -160,7 +173,7 @@
         "degree": "MSc Computer Science, Artificial Intelligence",
         "school": "Adam Mickiewicz University, Poznań",
         "points": [
-          "Thesis: applying the Transformer architecture to recommender systems.",
+          "Thesis: applying the Transformer architecture to music recommendation.",
           "Rector's scholarship for top students throughout the degree.",
           "US-Poland Science and Technology Symposium, Palo Alto.",
           "Co-founded a university AI conference with keynotes from Stanford and Berkeley."

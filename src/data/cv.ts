@@ -15,9 +15,10 @@ export const profile = {
 export type Period = { start: number; end?: number }
 
 export type Project = Period & {
-  id: 'icpen' | 'kiribati' | 'transpiler' | 'thesis'
+  id: 'icpen' | 'kiribati' | 'deja' | 'transpiler' | 'thesis'
   client?: string
-  visual: 'rings' | 'orbit' | 'glyphs' | 'attention'
+  visual: 'rings' | 'orbit' | 'intervals' | 'glyphs' | 'attention'
+  url?: string
   stack: string[]
 }
 
@@ -27,7 +28,7 @@ export const projects: Project[] = [
     client: 'IC Solutions',
     start: 2024,
     visual: 'rings',
-    stack: ['.NET', 'IdentityServer4', 'Kerberos', 'SPNEGO', 'nginx', 'React', 'Module Federation', 'gRPC', 'Kubernetes'],
+    stack: ['.NET', 'Open.IdentityServer', 'Kerberos', 'SPNEGO', 'nginx', 'React', 'Electron', 'Module Federation', 'gRPC', 'Kubernetes'],
   },
   {
     id: 'kiribati',
@@ -35,6 +36,13 @@ export const projects: Project[] = [
     start: 2025,
     visual: 'orbit',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'OpenAI API', 'shadcn/ui', 'Tailwind CSS'],
+  },
+  {
+    id: 'deja',
+    start: 2026,
+    visual: 'intervals',
+    url: 'https://deja.litkowski.com',
+    stack: ['TypeScript', 'Cloudflare Workers', 'D1'],
   },
   {
     id: 'transpiler',
@@ -75,9 +83,9 @@ export const experience: Job[] = [
 ]
 
 export const disciplines = [
-  { id: 'frontend', items: ['React', 'Next.js', 'TypeScript', 'Redux', 'RxJS', 'Module Federation', 'Tailwind CSS', 'Material UI'] },
+  { id: 'frontend', items: ['React', 'Next.js', 'TypeScript', 'Electron', 'Redux', 'RxJS', 'Module Federation', 'Tailwind CSS', 'Material UI'] },
   { id: 'backend', items: ['.NET', 'C#', 'Node.js', 'REST', 'gRPC', 'Entity Framework', 'PostgreSQL', 'SQL Server', 'NUnit'] },
-  { id: 'identity', items: ['OAuth 2.0', 'OpenID Connect', 'IdentityServer4', 'Kerberos', 'SPNEGO', 'LDAP', 'Active Directory'] },
+  { id: 'identity', items: ['OAuth 2.0', 'OpenID Connect', 'Open.IdentityServer', 'IdentityServer4', 'Kerberos', 'SPNEGO', 'LDAP', 'Active Directory'] },
   { id: 'infrastructure', items: ['Docker', 'Kubernetes', 'nginx', 'Azure', 'Git'] },
 ] as const
 
